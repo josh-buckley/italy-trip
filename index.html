@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naples & Capri — Trip Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF8F3;
+    --warm-white: #FFFEF9;
+    --sand: #E8E0D0;
+    --terracotta: #C4603A;
+    --terracotta-light: #F2E8E2;
+    --terracotta-dark: #8B3D1F;
+    --navy: #1C2B3A;
+    --navy-mid: #2E4159;
+    --gold: #B8924A;
+    --gold-light: #F5EDD8;
+    --sage: #4A6741;
+    --sage-light: #EBF0E7;
+    --text: #2A2218;
+    --text-mid: #5A5040;
+    --text-muted: #8A7E6E;
+    --border: #DDD5C4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 72px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(196,96,58,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 75% 20%, rgba(184,146,74,0.2) 0%, transparent 55%);
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 58px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    color: white;
+  }
+  .hero h1 em { font-style: italic; color: #E8C99A; }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    max-width: 420px;
+    margin: 0 auto 32px;
+  }
+  .hero-dates {
+    display: inline-flex;
+    gap: 24px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 999px;
+    padding: 10px 28px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+  }
+  .hero-dates span { display: flex; align-items: center; gap: 6px; }
+
+  /* Nav */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    overflow-x: auto;
+  }
+  .nav-group-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0 10px 0 0;
+    white-space: nowrap;
+  }
+  .nav-sep {
+    width: 1px;
+    height: 18px;
+    background: var(--border);
+    margin: 0 12px;
+    flex-shrink: 0;
+  }
+  .nav a {
+    display: block;
+    padding: 14px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .nav a:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+  .city-section { scroll-margin-top: 60px; }
+
+  /* Layout */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 40px; }
+
+  /* Section */
+  .city-section { padding: 60px 0 20px; }
+  .city-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 8px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .city-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .city-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .city-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .city-days {
+    margin-left: auto;
+    background: var(--terracotta-light);
+    color: var(--terracotta-dark);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Sub-sections */
+  .subsection { margin: 32px 0; }
+  .subsection-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  /* Table */
+  .guide-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--warm-white);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .guide-table thead th {
+    background: var(--cream);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .guide-table tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .guide-table tbody tr:last-child td { border-bottom: none; }
+  .guide-table tbody tr:hover td { background: #FDFAF5; }
+
+  .place-name { font-weight: 500; color: var(--text); }
+  .place-type { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-top: 5px;
+  }
+  .badge-bourdain { background: #E8EDF5; color: #1C3A6B; }
+  .badge-must { background: var(--terracotta-light); color: var(--terracotta-dark); }
+  .badge-local { background: var(--sage-light); color: var(--sage); }
+  .badge-budget { background: var(--gold-light); color: #7A5A1A; }
+  .badge-free { background: var(--sage-light); color: var(--sage); }
+  .badge-neutral { background: var(--cream); color: var(--text-muted); }
+  .badge-top { background: var(--terracotta-light); color: var(--terracotta-dark); }
+
+  /* Rating */
+  .rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .rating::before { content: '★'; }
+
+  /* Capri town/anacapri split header */
+  .area-divider {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--navy-mid);
+    padding: 12px 0 8px;
+    border-top: 1px solid var(--border);
+    margin-top: 4px;
+  }
+  .area-divider:first-child { border-top: none; padding-top: 0; }
+
+  /* Bourdain highlight box */
+  .bourdain-box {
+    background: var(--navy);
+    color: white;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 32px 0;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .bourdain-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .bourdain-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 400;
+    margin-bottom: 6px;
+    color: #E8C99A;
+  }
+  .bourdain-box p { font-size: 13.5px; color: rgba(255,255,255,0.75); line-height: 1.6; }
+  .bourdain-box strong { color: white; }
+
+  /* Tip box */
+  .tip-box {
+    background: var(--gold-light);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--text-mid);
+    margin: 20px 0;
+    line-height: 1.6;
+  }
+  .tip-box strong { color: var(--text); }
+
+  /* Itinerary timeline */
+  .itin-day {
+    margin: 28px 0;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .itin-day-header {
+    background: var(--navy);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .itin-day-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #E8C99A;
+  }
+  .itin-day-date { font-size: 13px; color: rgba(255,255,255,0.6); }
+  .itin-day-tag {
+    margin-left: auto;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    font-style: italic;
+  }
+  .timeline { padding: 8px 24px 20px; }
+  .slot {
+    display: flex;
+    gap: 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .slot:last-child { border-bottom: none; }
+  .slot-time {
+    flex-shrink: 0;
+    width: 86px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--terracotta);
+    padding-top: 1px;
+  }
+  .slot-body { flex: 1; }
+  .slot-title { font-weight: 500; font-size: 15px; margin-bottom: 2px; }
+  .slot-desc { font-size: 13px; color: var(--text-mid); line-height: 1.55; }
+  .slot-food {
+    margin-top: 8px;
+    background: var(--terracotta-light);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .slot-food-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--terracotta-dark);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .slot-food strong { color: var(--terracotta-dark); }
+  .resv {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--gold-light);
+    color: #7A5A1A;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-left: 6px;
+    white-space: nowrap;
+  }
+  .resv-none {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--sage-light);
+    color: var(--sage);
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-left: 6px;
+    white-space: nowrap;
+  }
+  .itin-intro {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin: 8px 0 24px;
+    max-width: 640px;
+  }
+
+  /* Part divider banner */
+  .part-divider {
+    margin: 70px 0 10px;
+    text-align: center;
+  }
+  .part-divider-line {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .part-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 8px;
+  }
+  .part-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+  .part-intro {
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 10px auto 0;
+    line-height: 1.6;
+  }
+  .part-anchor { scroll-margin-top: 64px; }
+
+  /* Booking checklist section */
+  .booking-band {
+    background: var(--navy);
+    padding: 56px 40px 60px;
+    scroll-margin-top: 60px;
+  }
+  .booking-inner { max-width: 960px; margin: 0 auto; }
+  .booking-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .booking-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: white;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .booking-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    max-width: 520px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+  .booking-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .booking-when {
+    flex-shrink: 0;
+    width: 120px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-top: 3px;
+  }
+  .booking-body { flex: 1; }
+  .booking-name {
+    font-weight: 500;
+    font-size: 16px;
+    color: white;
+    margin-bottom: 3px;
+  }
+  .booking-place {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 6px;
+  }
+  .booking-how {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.55;
+  }
+  .booking-how strong { color: white; }
+  .booking-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .pill-essential { background: var(--gold); color: var(--navy); }
+  .pill-optional { background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.85); }
+  .booking-note {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    margin-top: 22px;
+    line-height: 1.6;
+  }
+  @media (max-width: 680px) {
+    .booking-band { padding: 44px 20px 48px; }
+    .booking-card { flex-direction: column; gap: 6px; }
+    .booking-when { width: auto; }
+  }
+
+  /* Footer */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 40px;
+    font-size: 13px;
+    margin-top: 60px;
+  }
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  /* Col widths */
+  .col-place { width: 24%; }
+  .col-desc  { width: 52%; }
+  .col-price { width: 12%; }
+  .col-tag   { width: 12%; }
+  .col-act-place { width: 28%; }
+  .col-act-desc  { width: 58%; }
+  .col-act-cost  { width: 14%; }
+
+  @media (max-width: 680px) {
+    .hero { padding: 48px 20px 40px; }
+    .container { padding: 0 20px; }
+    .nav { padding: 0 12px; }
+    .city-header { flex-wrap: wrap; }
+    .city-days { margin-left: 0; }
+    .guide-table { font-size: 13px; }
+    .guide-table thead { display: none; }
+    .guide-table td { display: block; padding: 8px 14px; }
+    .guide-table td:first-child { padding-top: 14px; }
+    .guide-table td:last-child { padding-bottom: 14px; }
+    .bourdain-box { flex-direction: column; gap: 10px; }
+    .col-place, .col-desc, .col-price, .col-tag,
+    .col-act-place, .col-act-desc, .col-act-cost { width: auto; }
+    .slot { flex-direction: column; gap: 4px; }
+    .slot-time { width: auto; }
+    .itin-day-header { flex-wrap: wrap; }
+    .itin-day-tag { margin-left: 0; flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Trip Guide — June 2025</p>
+    <h1>Naples &amp; <em>Capri</em></h1>
+    <p class="hero-sub">Restaurants, things to do, and Bourdain-approved stops along the way</p>
+    <div class="hero-dates">
+      <span>🍕 Naples · Mon–Wed</span>
+      <span>🏝️ Capri · Wed–Fri</span>
+    </div>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav">
+  <span class="nav-group-label">Itineraries</span>
+  <a href="#naples-itinerary">Naples</a>
+  <a href="#capri-itinerary">Capri</a>
+  <span class="nav-sep"></span>
+  <span class="nav-group-label">Guides</span>
+  <a href="#naples">Naples</a>
+  <a href="#capri">Capri</a>
+  <span class="nav-sep"></span>
+  <a href="#needs-booking">Bookings</a>
+</nav>
+
+<div class="container">
+
+  <div class="part-divider" style="margin-top: 36px;">
+    <p class="part-eyebrow">Day by day</p>
+    <h2 class="part-title">Itineraries</h2>
+    <p class="part-intro">Hour-by-hour plans for each place, with restaurants slotted in by location and reservation flags where it matters.</p>
+  </div>
+
+  <!-- ====== NAPLES ITINERARY ====== -->
+  <div class="city-section" id="naples-itinerary">
+    <div class="city-header">
+      <div class="city-icon">🗺️</div>
+      <div>
+        <div class="city-title">Naples — the plan</div>
+        <div class="city-subtitle">Mon 1 – Wed 3 June · before the Capri ferry</div>
+      </div>
+      <div class="city-days">1.5 days</div>
+    </div>
+
+    <p class="itin-intro">You land Monday ~10am off a red-eye, so Day 1 is built around a check-in and a recovery nap, then an easy historic-centre afternoon. Day 2 is the relaxed beach day. Wednesday morning you head to the port for Capri. Reservation flags are below each spot — <span class="resv">book ahead</span> means sort it in advance, <span class="resv-none">walk in</span> means just turn up.</p>
+
+    <!-- DAY 1 -->
+    <div class="itin-day">
+      <div class="itin-day-header">
+        <span class="itin-day-num">Day 1</span>
+        <span class="itin-day-date">Mon 1 June</span>
+        <span class="itin-day-tag">Arrive, nap, then the historic centre</span>
+      </div>
+      <div class="timeline">
+        <div class="slot">
+          <div class="slot-time">~10:00</div>
+          <div class="slot-body">
+            <div class="slot-title">Arrive in Naples</div>
+            <div class="slot-desc">Off the red-eye. Make your way to the accommodation — you can't check in until 11:30, so grab a coffee nearby if you're early.</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">11:30–1:30</div>
+          <div class="slot-body">
+            <div class="slot-title">Check in + recovery nap</div>
+            <div class="slot-desc">Two hours blocked out to sleep off the red-eye. You'll get far more out of the afternoon rested than pushing through bleary-eyed.</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">1:45–2:45</div>
+          <div class="slot-body">
+            <div class="slot-title">Late lunch — first proper Naples pizza</div>
+            <div class="slot-desc">Ease into the city with the big one. Da Michele is open all day from 10:30 and works on a numbered-ticket system, so you don't queue standing up — take a ticket and wait your turn.</div>
+            <div class="slot-food">
+              <span class="slot-food-label">Lunch pick</span>
+              <strong>L'Antica Pizzeria da Michele</strong> (Via Cesare Sersale 1) — €5 Margherita or Marinara, the 1870 institution. Open daily incl. Monday, 10:30–23:00. <span class="resv-none">Walk in — ticket system, no bookings</span><br>
+              <em>Backup if the wait is silly:</em> <strong>Antica Pizzeria di Matteo</strong> on nearby Via dei Tribunali.
+            </div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">2:45–4:30</div>
+          <div class="slot-body">
+            <div class="slot-title">Walk Spaccanapoli + Centro Storico</div>
+            <div class="slot-desc">From Da Michele you're right by the old town. Wander the dead-straight Spaccanapoli, the market stalls and crumbling palazzi, and duck down Via San Gregorio Armeno (the nativity-craft street).</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">4:30–5:15</div>
+          <div class="slot-body">
+            <div class="slot-title">Complesso Monumentale di Santa Chiara</div>
+            <div class="slot-desc">The 14th-century monastery with the Majolica Cloister — 72 hand-painted tiled columns among lavender and citrus. A calm courtyard right off the busy street. (~€6, last entry late afternoon.)</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">5:15–5:45</div>
+          <div class="slot-body">
+            <div class="slot-title">Duomo di Santa Maria Assunta</div>
+            <div class="slot-desc">Naples' Gothic cathedral and the Chapel of San Gennaro, a short walk back through the centre. Free to enter.</div>
+            <div class="slot-food">
+              <span class="slot-food-label">Sweet stop nearby</span>
+              <strong>Scaturchio</strong> (Piazza San Domenico Maggiore) — historic pasticceria since 1905, try the <em>ministeriale</em> chocolate pastry. <span class="resv-none">Walk in</span>
+            </div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">7:30–9:00</div>
+          <div class="slot-body">
+            <div class="slot-title">Easy first-night dinner</div>
+            <div class="slot-desc">You'll likely be flagging after the red-eye, so keep it low-key and close to base. The centro storico is full of trattorie and street-food spots — a graffa (fried sugar doughnut) from a stall on the way home is a fine, cheap end to the day.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="itin-day">
+      <div class="itin-day-header">
+        <span class="itin-day-num">Day 2</span>
+        <span class="itin-day-date">Tue 2 June</span>
+        <span class="itin-day-tag">Slow morning, then beach day</span>
+      </div>
+      <div class="timeline">
+        <div class="slot">
+          <div class="slot-time">9:00–10:00</div>
+          <div class="slot-body">
+            <div class="slot-title">Relaxed breakfast + Galleria Umberto I</div>
+            <div class="slot-desc">Proper rest-day start. Coffee and a sfogliatella, then wander through Galleria Umberto I — the 1891 iron-and-glass arcade with its soaring glass dome, opposite the San Carlo opera house. Free, quick, and en route toward the waterfront.</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">10:00–10:45</div>
+          <div class="slot-body">
+            <div class="slot-title">Head to the beach (Posillipo)</div>
+            <div class="slot-desc">Metro Line 2 to Mergellina, then bus 140 toward Capo Posillipo. The Posillipo coast has the best swimming near the city, with views back over the bay to Vesuvius.</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">10:45–3:30</div>
+          <div class="slot-body">
+            <div class="slot-title">Beach day at Posillipo</div>
+            <div class="slot-desc">The relaxed lie-down day we moved off Capri. Two options depending on what you want:</div>
+            <div class="slot-food">
+              <span class="slot-food-label">Two beach options</span>
+              <strong>Gaiola</strong> — the nicest swimming near Naples: crystal-clear water in a protected marine reserve with Roman ruins. <em>But:</em> it's a rocky/boulder beach, open only 10am–4pm in summer, and you <strong>must reserve a free entry slot in advance</strong> on the Gaiola underwater-park website — it caps daily visitors and fills fast. <span class="resv">Book free slot ahead online</span><br>
+              <strong>Bagno Elena</strong> — easy sandy beach club in Posillipo, ~€15–25 for sunbeds + umbrella, café and restaurant on site, no booking needed. The hassle-free choice. <span class="resv-none">Walk in (or book in peak summer)</span>
+            </div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">4:00–5:00</div>
+          <div class="slot-body">
+            <div class="slot-title">Back to the city / freshen up</div>
+            <div class="slot-desc">Bus + metro back. Rinse off and rest before your last Naples dinner.</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">7:30–9:00</div>
+          <div class="slot-body">
+            <div class="slot-title">Last Naples dinner</div>
+            <div class="slot-desc">Round out the city with the one Bourdain pizza you've not done yet, or whichever you missed Day 1.</div>
+            <div class="slot-food">
+              <span class="slot-food-label">Dinner pick</span>
+              <strong>Pizzeria Pellone</strong> — the Bourdain stop, a busy local hole-in-the-wall. Margherita with a lager, exactly what he ordered. <span class="resv-none">Walk in</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="itin-day">
+      <div class="itin-day-header">
+        <span class="itin-day-num">Day 3</span>
+        <span class="itin-day-date">Wed 3 June</span>
+        <span class="itin-day-tag">Morning ferry to Capri</span>
+      </div>
+      <div class="timeline">
+        <div class="slot">
+          <div class="slot-time">Morning</div>
+          <div class="slot-body">
+            <div class="slot-title">Breakfast, then to the port</div>
+            <div class="slot-desc">Grab a quick coffee and pastry, check out, and head to the ferry terminal (Molo Beverello / Calata Porta di Massa) for the Capri crossing. This rolls straight into the Capri plan below — you arrive Marina Grande ~9–9:30.</div>
+            <div class="slot-food">
+              <span class="slot-food-label">Grab-and-go breakfast</span>
+              <strong>Panificio Coppola</strong> or any centro-storico bakery — cornetti and taralli for a couple of euros on the way to the boat. <span class="resv-none">Walk in</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Beach booking flag:</strong> If you want Gaiola (the prettiest swim), reserve your free entry slot on the Gaiola underwater-park website <em>before</em> the trip — daily numbers are capped and summer slots go fast. If you'd rather not deal with that, Bagno Elena is sand, sunbeds and no booking — just turn up.
+    </div>
+
+    <div class="tip-box">
+      <strong>Reservations summary (Naples):</strong> Nothing here needs a restaurant booking — Da Michele, di Matteo, Pellone, Scaturchio and the bakeries are all walk-in. The only thing to sort in advance is the <strong>Gaiola beach slot</strong> (free, online) if you go that route.
+    </div>
+  </div>
+
+  <!-- ====== CAPRI ITINERARY ====== -->
+  <div class="city-section" id="capri-itinerary">
+    <div class="city-header">
+      <div class="city-icon">🗺️</div>
+      <div>
+        <div class="city-title">Capri — the plan</div>
+        <div class="city-subtitle">Based in Anacapri · San Nicola Guest House</div>
+      </div>
+      <div class="city-days">2 days</div>
+    </div>
+
+    <p class="itin-intro">Your two-day plan, with our restaurants worked into the slots where they actually make sense by location. Reservation flags are below each spot — <span class="resv">book ahead</span> means call or email first, <span class="resv-none">walk in</span> means just turn up (and turn up early).</p>
+
+    <!-- DAY 1 -->
+    <div class="itin-day">
+      <div class="itin-day-header">
+        <span class="itin-day-num">Day 1</span>
+        <span class="itin-day-date">Wed 3 June</span>
+        <span class="itin-day-tag">Anacapri first, then Capri proper</span>
+      </div>
+      <div class="timeline">
+        <div class="slot">
+          <div class="slot-time">9:00–9:30</div>
+          <div class="slot-body">
+            <div class="slot-title">Arrive Marina Grande → Anacapri</div>
+            <div class="slot-desc">Buy bus tickets immediately and take the direct Marina Grande → Anacapri bus (~25 min). Beat the ferry-arrival bottleneck at the port.</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">9:30–10:00</div>
+          <div class="slot-body">
+            <div class="slot-title">Drop bags at San Nicola Guest House</div>
+            <div class="slot-desc">Central Anacapri, so you can settle in and head back out on foot.</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">10:00–11:15</div>
+          <div class="slot-body">
+            <div class="slot-title">Monte Solaro chairlift</div>
+            <div class="slot-desc">Do this first. The 12-min single-seat chairlift to the island's highest point (589m), with views over the Faraglioni, Vesuvius and the Amalfi Coast. Morning beats the heat and haze. Wear closed shoes.</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">11:20–12:10</div>
+          <div class="slot-body">
+            <div class="slot-title">Villa San Michele</div>
+            <div class="slot-desc">A short walk from the chairlift. Axel Munthe's villa and gardens with one of the best panoramic terraces on the island.</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">12:15–1:15</div>
+          <div class="slot-body">
+            <div class="slot-title">Lunch in Anacapri</div>
+            <div class="slot-desc">All three of these sit on Via Giuseppe Orlandi — the main street running from Villa San Michele back through the centre, so they're right on your path.</div>
+            <div class="slot-food">
+              <span class="slot-food-label">Our picks here</span>
+              <strong>Sciue' Sciue'</strong> (⭐ 4.7) — the top pick, packed with locals, outstanding lemon ravioli. <span class="resv-none">Walk in — no reservations, arrive ~12:15</span><br>
+              <strong>Casa Orlandi</strong> (⭐ 4.3) — wood-fired pizza, ~€27 for two. Same street, a few doors down. <span class="resv-none">Walk in fine</span><br>
+              <strong>Aumm Aumm</strong> (your pick) — reliable cheap pizza, also central Anacapri. <span class="resv-none">Walk in</span>
+            </div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">1:20–1:40</div>
+          <div class="slot-body">
+            <div class="slot-title">Bus Anacapri → Capri town</div>
+            <div class="slot-desc">~15 min. Leave shortly after lunch, before the afternoon crush builds.</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">1:45–2:30</div>
+          <div class="slot-body">
+            <div class="slot-title">Piazzetta + Capri streets</div>
+            <div class="slot-desc">Keep it brief — iconic but more for atmosphere. Use it as the start point for the afternoon.</div>
+            <div class="slot-food">
+              <span class="slot-food-label">Gelato stop</span>
+              <strong>Buonocore</strong> — the oldest gelateria on the island, waffle cones pressed fresh in front of you. On Via Vittorio Emanuele, right on your route through Capri town. <span class="resv-none">Walk in</span>
+            </div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">2:30–3:15</div>
+          <div class="slot-body">
+            <div class="slot-title">Gardens of Augustus</div>
+            <div class="slot-desc">The essential Capri viewpoint — Marina Piccola, the Faraglioni and Via Krupp below. Mid-afternoon is fine as crowds disperse to boats and beaches.</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">3:15–4:45</div>
+          <div class="slot-body">
+            <div class="slot-title">Optional: Arco Naturale / scenic walking</div>
+            <div class="slot-desc">If you've energy left, the best free way to spend it — signature Capri coastal scenery.</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">5:00–5:20</div>
+          <div class="slot-body">
+            <div class="slot-title">Bus back to Anacapri</div>
+            <div class="slot-desc">Head back before dinner — calmer, and dinner is better value on the Anacapri side. Don't leave it too late (queues spike after sunset).</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">7:30</div>
+          <div class="slot-body">
+            <div class="slot-title">Dinner in Anacapri</div>
+            <div class="slot-desc">Keep dinner on your home side.</div>
+            <div class="slot-food">
+              <span class="slot-food-label">Our picks here</span>
+              <strong>Da Emilia alla Curtiglia</strong> (⭐ 4.5) — sunset views just outside Anacapri, family-run, free shuttle. The nicest occasion dinner. <span class="resv">Book ahead + arrange shuttle by phone</span><br>
+              <strong>Sciue' Sciue'</strong> — if you didn't do it for lunch. <span class="resv-none">Walk in, everyone arrives ~7:30</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="itin-day">
+      <div class="itin-day-header">
+        <span class="itin-day-num">Day 2</span>
+        <span class="itin-day-date">Thu 4 June</span>
+        <span class="itin-day-tag">Early boat tour, then a slow harbour day</span>
+      </div>
+      <div class="timeline">
+        <div class="slot">
+          <div class="slot-time">8:15–8:45</div>
+          <div class="slot-body">
+            <div class="slot-title">Bus Anacapri → Marina Grande</div>
+            <div class="slot-desc">Head straight down to the port. Going early means a calmer harbour, a morning swim in the grotto (calmer seas), and you get the boat done before the day-trip crowds peak.</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">8:45–9:15</div>
+          <div class="slot-body">
+            <div class="slot-title">Breakfast on the harbour</div>
+            <div class="slot-desc">Grab a coffee and pastry at one of the open-air cafés along the quay, looking across the bay to Vesuvius. Buy your boat ticket at the pier while you're down here.</div>
+            <div class="slot-food">
+              <span class="slot-food-label">Breakfast / coffee</span>
+              <strong>Salumeria Da Aldo</strong> — the famous yellow-awning deli right on the waterfront. Best Caprese sandwich on the island and cheap drinks — grab one now or for later. <span class="resv-none">Walk in</span>
+            </div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">9:15–11:00</div>
+          <div class="slot-body">
+            <div class="slot-title">Island boat tour (moved earlier)</div>
+            <div class="slot-desc">Both companies leave from Marina Grande and you buy at the pier — no need to pre-book. First departures run ~9:00–9:45, then every 30 min. Going early beats the afternoon swell that can shut the Blue Grotto.</div>
+            <div class="slot-food">
+              <span class="slot-food-label">Which tour</span>
+              <strong>Laser Capri</strong> (Pier 23) or <strong>Motoscafisti</strong> (Pier 0) — the two main operators.<br>
+              • Island circuit only: ~1 hr, ~€19–24<br>
+              • Island + Blue Grotto stop: ~1 hr 45 min, ~€25 (grotto rowboat entry €18 extra, paid on the spot)<br>
+              <em>No student discount on either — they're fixed-price local services. Cheapest move is buying at the pier rather than online resellers, but ask at the window just in case.</em> <span class="resv-none">Walk up, no booking</span>
+            </div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">11:00–12:00</div>
+          <div class="slot-body">
+            <div class="slot-title">Stroll the harbour + quick swim</div>
+            <div class="slot-desc">Marina Grande is a working fishing harbour — colourful boats, the public beach, gelato stalls and shops along the quay. Wander the waterfront, and if you fancy it the public beach is right there for a dip after the boat.</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">12:00–12:15</div>
+          <div class="slot-body">
+            <div class="slot-title">Funicular up to Capri town</div>
+            <div class="slot-desc">Short, scenic ride straight up from the port to the Piazzetta. (Walking is ~20 min uphill if the funicular queue is long.)</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">12:30–2:00</div>
+          <div class="slot-body">
+            <div class="slot-title">Lunch + Capri town wander</div>
+            <div class="slot-desc">Relaxed lunch up top, then mop up any Capri-town corners you missed on Day 1 — the Piazzetta, the boutique lanes, the Certosa di San Giacomo monastery if you want one quiet sight.</div>
+            <div class="slot-food">
+              <span class="slot-food-label">Lunch pick</span>
+              <strong>Verginiello</strong> (Via Lo Palazzo, near the Piazzetta) — old-school trattoria, ravioli capresi and wood-fired pizza, one of the few genuinely good-value spots in Capri town with a sea view. <span class="resv">Lunch walk-in usually fine; book ahead for weekend / summer dinner</span>
+            </div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">2:00–4:30</div>
+          <div class="slot-body">
+            <div class="slot-title">Afternoon at your own pace</div>
+            <div class="slot-desc">Gelato at Buonocore, more Gardens-of-Augustus / Via Krupp views, or just a slow coffee. No need to force another big sight in — you've covered the headliners across both days.</div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">5:00–6:00</div>
+          <div class="slot-body">
+            <div class="slot-title">Back to Anacapri / dinner</div>
+            <div class="slot-desc">Eat and sleep on the Anacapri side for value — Sciue' Sciue', Casa Orlandi or Aumm Aumm all work.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Beach day note:</strong> The relaxed lie-down beach day has moved to Naples Day 2. On Capri you still get your swim — off the boat tour, and optionally at the Marina Grande public beach after it — without burning a scarce half-day on the small, crowded Marina Piccola pebble beaches.
+    </div>
+
+    <div class="tip-box">
+      <strong>Reservations summary:</strong> Only two spots genuinely need booking ahead — <strong>Da Emilia alla Curtiglia</strong> (call to book and arrange the free shuttle) and <strong>Verginiello</strong> (for weekend or summer dinner). Everything else is walk-in: the boat tour (buy at the pier), Salumeria Da Aldo, and the Anacapri restaurants — Sciue' Sciue', Casa Orlandi, Aumm Aumm. Just arrive when they open (lunch ~12:15, dinner ~7:30) since they fill fast and Sciue' Sciue' doesn't take bookings at all.
+    </div>
+  </div>
+
+
+  <div class="part-divider part-anchor">
+    <hr class="part-divider-line">
+    <p class="part-eyebrow">Reference</p>
+    <h2 class="part-title">Full guides</h2>
+    <p class="part-intro">The complete list of sights, restaurants and budget eats for each place — to dip into when you want options beyond the day-by-day plans above.</p>
+  </div>
+
+  <div class="city-section" id="naples">
+    <div class="city-header">
+      <div class="city-icon">🍕</div>
+      <div>
+        <div class="city-title">Naples — full guide</div>
+        <div class="city-subtitle">Campania · Centro Storico</div>
+      </div>
+      <div class="city-days">1 day</div>
+    </div>
+
+    <!-- Things to do -->
+    <div class="subsection">
+      <div class="subsection-label">Things to do</div>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th class="col-act-place">Place</th>
+            <th class="col-act-desc">Description</th>
+            <th class="col-act-cost">Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="place-name">Centro Storico &amp; Spaccanapoli</div>
+              <div class="place-type">Historic district</div>
+            </td>
+            <td>Naples' UNESCO-listed old town — a maze of ancient streets, towering palazzi, street art, and market stalls. Spaccanapoli is the arrow-straight street cutting the city in two; walk it end to end. Via San Gregorio Armeno (the nativity craft street) branches off it.</td>
+            <td><span class="badge badge-free">Free</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Galleria Umberto I</div>
+              <div class="place-type">19th-century arcade</div>
+            </td>
+            <td>A stunning iron-and-glass shopping arcade built in 1891, modelled on Milan's Galleria. Its soaring cross-vaulted glass dome and original mosaic floor make it one of Naples' most beautiful public spaces. Located opposite the San Carlo opera house. Great spot for a quick espresso break.</td>
+            <td><span class="badge badge-free">Free</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Duomo di Santa Maria Assunta</div>
+              <div class="place-type">Cathedral</div>
+            </td>
+            <td>Naples' grand Gothic cathedral, built over a 4th-century basilica. Home to the Chapel of San Gennaro and the famous blood relic of the city's patron saint. The façade is often covered in large-format street photography — striking in its own right.</td>
+            <td><span class="badge badge-free">Free</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Complesso Monumentale di Santa Chiara</div>
+              <div class="place-type">Monastery complex</div>
+            </td>
+            <td>A 14th-century Gothic monastery complex built by King Roberto d'Angiò. The highlight is the Majolica Cloister — a serene courtyard lined with 72 ceramic-tiled octagonal columns painted with rural scenes, surrounded by lavender and citrus trees. A genuine oasis from the chaos outside.</td>
+            <td><span class="badge badge-neutral">~€6</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Food -->
+    <div class="subsection" id="naples-food">
+      <div class="subsection-label">Food &amp; drink</div>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th class="col-place">Place</th>
+            <th class="col-desc">What to know</th>
+            <th class="col-price">Price</th>
+            <th class="col-tag">Tag</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="place-name">Pizzeria Pellone</div>
+              <div class="place-type">Pizzeria, Centro Storico</div>
+            </td>
+            <td>The Bourdain stop — the only Naples restaurant he visited that's still open. A busy local hole-in-the-wall in the historic district. Order a Margherita with a lager, exactly what Bourdain did. Simple, no-frills, perfectly Neapolitan.</td>
+            <td>€10–15</td>
+            <td><span class="badge badge-bourdain">⭐ Bourdain</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">L'Antica Pizzeria da Michele</div>
+              <div class="place-type">Pizzeria, Via Cesare Sersale</div>
+            </td>
+            <td>Institution since 1870. Serves only Margherita and Marinara. Pizza is €5. Widely called the best pizza in the world by locals and repeat visitors alike. Queue is expected — arrive at opening time or use the ticket system.</td>
+            <td>€5</td>
+            <td><span class="badge badge-must">Must-do</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Antica Pizzeria di Matteo</div>
+              <div class="place-type">Pizzeria, Via dei Tribunali</div>
+            </td>
+            <td>On the main foodie strip of the Centro Storico. Highly rated by repeat visitors — one commenter said they go "every 2 days" when in Naples for a week. Classic Neapolitan pizza in a lively, no-frills setting.</td>
+            <td>€8–12</td>
+            <td><span class="badge badge-local">Local fave</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Panificio Coppola</div>
+              <div class="place-type">Bakery, street food</div>
+            </td>
+            <td>Street food bakery popular with locals. Go for a quick snack — cornetti, taralli, or a sandwich at a fraction of restaurant prices. Great for eating on the move while exploring the centro storico.</td>
+            <td>€2–5</td>
+            <td><span class="badge badge-budget">Budget</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Scaturchio</div>
+              <div class="place-type">Pasticceria, Piazza San Domenico</div>
+            </td>
+            <td>Historic Neapolitan café and pastry shop since 1905. Famous for the <em>ministeriale</em> — a chocolate cream pastry. The perfect post-walk stop on Spaccanapoli.</td>
+            <td>€3–6</td>
+            <td><span class="badge badge-neutral">Café</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Graffa (street snack)</div>
+              <div class="place-type">Street food stalls, everywhere</div>
+            </td>
+            <td>The Neapolitan fried doughnut — pillowy, sugar-dusted, sometimes filled. Buy from any street vendor for €1–2. Locals say you're genuinely missing out if you leave without one.</td>
+            <td>€1–2</td>
+            <td><span class="badge badge-budget">Budget</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bourdain day trip -->
+    <div class="tip-box">
+      <strong>Bourdain bonus — Cetara day trip (from Sorrento):</strong> If you have a spare half-day, the fishing village of Cetara is a 40-min drive from Sorrento. Bourdain visited <strong>Ristorante Al Convento</strong> there with chef Pasquale Torrente, eating anchovies in every form. It holds a Michelin Bib Gourmand (good food, fair prices) and a tasting menu runs ~€35. The best Bourdain experience you can still have on this trip.
+    </div>
+  </div>
+
+  <!-- ====== CAPRI ====== -->
+  <div class="city-section" id="capri">
+    <div class="city-header">
+      <div class="city-icon">🏝️</div>
+      <div>
+        <div class="city-title">Capri — full guide</div>
+        <div class="city-subtitle">Island of Capri · Naples province</div>
+      </div>
+      <div class="city-days">2 days</div>
+    </div>
+
+    <!-- Things to do -->
+    <div class="subsection">
+      <div class="subsection-label">Things to do</div>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th class="col-act-place">Place</th>
+            <th class="col-act-desc">Description</th>
+            <th class="col-act-cost">Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="place-name">Blue Grotto (Grotta Azzurra)</div>
+              <div class="place-type">Sea cave, NW coast</div>
+            </td>
+            <td>Capri's most famous sight. A natural sea cave where sunlight filters through an underwater opening and turns the water an electric, otherworldly blue. You enter lying flat in a wooden rowboat (max 4 people) — time inside is ~5 minutes. Visit in the morning when the light is strongest and most intense. Can close without notice if seas are rough — check conditions the same morning.</td>
+            <td><span class="badge badge-neutral">€18 + boat</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Monte Solaro chairlift</div>
+              <div class="place-type">Anacapri · Piazza Vittoria</div>
+            </td>
+            <td>A 12-minute single-seat chairlift to the highest point on Capri (589m). Views over the Gulf of Naples, the Faraglioni rocks, Vesuvius, and the Amalfi Coast are breathtaking. Go after 10:30am once the morning haze lifts. Wear closed shoes — flip flops have genuinely been lost on this ride. One of the best things you can do on the island.</td>
+            <td><span class="badge badge-neutral">€14 return</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Faro di Punta Carena — sunset</div>
+              <div class="place-type">Lighthouse, SW tip of Anacapri</div>
+            </td>
+            <td>The best place on the island to watch the sunset — a lighthouse on Capri's southwestern tip with bar-restaurants perched right on the rocks above the sea. Arrive 45 minutes before sunset to get a table. Combine with the chairlift for a full Anacapri day.</td>
+            <td><span class="badge badge-free">Free to visit</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Via Krupp</div>
+              <div class="place-type">Pathway, Capri town</div>
+            </td>
+            <td>A dramatic zigzag cliff path cut into the rock by Friedrich Alfred Krupp in 1902, connecting Capri town down to Marina Piccola and the sea. Stunning coastal views, completely free, and a smarter alternative to paying for the Gardens of Augustus right next door.</td>
+            <td><span class="badge badge-free">Free</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Capri town — Piazzetta &amp; streets</div>
+              <div class="place-type">Capri town centre</div>
+            </td>
+            <td>The famous Piazzetta is tiny, glamorous and perpetually buzzing. Explore the narrow lanes around it. Don't eat or drink right on the square (coffee hits €6–8+) — walk 2–3 streets away and prices drop sharply. Book transport between areas ahead of time in peak season.</td>
+            <td><span class="badge badge-free">Free</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Capri town restaurants -->
+    <div class="subsection" id="capri-town-restaurants">
+      <div class="subsection-label">Restaurants</div>
+
+      <p class="area-divider">Capri town</p>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th class="col-place">Place</th>
+            <th class="col-desc">What to know</th>
+            <th class="col-price">Price</th>
+            <th class="col-tag"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="place-name">Lo Sfizio</div>
+              <div class="place-type">Trattoria</div>
+              <div class="rating">4.7</div>
+            </td>
+            <td>The standout value pick in Capri town. A 15-min walk from the Piazzetta keeps the tourist crowd thin. Great pizza, mussels and homemade pasta. Reviewers specifically flag it as a relief from central Capri prices. Book ahead by email.</td>
+            <td>€€</td>
+            <td><span class="badge badge-top">Best value</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Al Grottino</div>
+              <div class="place-type">Trattoria</div>
+              <div class="rating">4.4</div>
+            </td>
+            <td>Charming family-run place with a characterful owner. Known for homemade lemon pasta and a genuinely warm, welcoming atmosphere. Closes for siesta; open lunch and dinner daily.</td>
+            <td>€€</td>
+            <td><span class="badge badge-local">Local feel</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Angelica Capri</div>
+              <div class="place-type">Restaurant</div>
+              <div class="rating">4.6</div>
+            </td>
+            <td>Tiny and intimate — the kitchen is right next to you. The lemon pasta with shrimp is the dish to order. More of a special dinner spot than a casual lunch; the closeness makes it naturally romantic.</td>
+            <td>€€–€€€</td>
+            <td><span class="badge badge-neutral">Dinner</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Ristorante Donna Rachele</div>
+              <div class="place-type">Pizzeria / trattoria</div>
+              <div class="rating">4.6</div>
+            </td>
+            <td>The neighbourhood pizza spot where locals eat. Reviewers explicitly say it's "where you go for local food, not tourist food." Note: closed Fridays and Saturdays — check which day you're going before you plan around it.</td>
+            <td>€€</td>
+            <td><span class="badge badge-local">Local crowd</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Buca di Bacco</div>
+              <div class="place-type">Restaurant</div>
+            </td>
+            <td>Under-the-radar pick — food described as 10/10 and notably affordable by Capri standards. Good for dinner. Hack: order pizza to-go from Pizzeria Longano next door for a very cheap lunch, then return for dinner.</td>
+            <td>€€</td>
+            <td><span class="badge badge-must">Affordable</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Pescheria Le Botteghe</div>
+              <div class="place-type">Seafood</div>
+            </td>
+            <td>Fresh fish with casual seating. Seafood plates at ~€20 — reasonable for Capri. Good for a simple lunch of whatever came off the boat that morning. No reservations, relaxed atmosphere.</td>
+            <td>~€20/plate</td>
+            <td><span class="badge badge-neutral">Seafood</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Anacapri -->
+      <p class="area-divider" id="anacapri-restaurants">Anacapri</p>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th class="col-place">Place</th>
+            <th class="col-desc">What to know</th>
+            <th class="col-price">Price</th>
+            <th class="col-tag"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="place-name">Sciue' Sciue'</div>
+              <div class="place-type">Trattoria, Anacapri</div>
+              <div class="rating">4.7</div>
+            </td>
+            <td>Top pick in Anacapri. Packed with locals at lunch. Lemon ravioli is outstanding; eggplant meatballs are worth ordering too. The real deal — arrive early for lunch as it fills fast. Closed Wednesdays.</td>
+            <td>€€</td>
+            <td><span class="badge badge-top">Top pick</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Casa Orlandi</div>
+              <div class="place-type">Pizzeria, Anacapri main street</div>
+              <div class="rating">4.3</div>
+            </td>
+            <td>Casual spot right on the main street in Anacapri. Wood-fired pizza — one reviewer paid €27 for two pizzas, which is about as good a deal as you'll find on Capri. Good option before or after the Monte Solaro chairlift.</td>
+            <td>~€13–15/pizza</td>
+            <td><span class="badge badge-local">Good value</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Da Emilia alla Curtiglia</div>
+              <div class="place-type">Restaurant, outside Anacapri</div>
+              <div class="rating">4.5</div>
+            </td>
+            <td>Slightly outside Anacapri with sunset views over the sea. Family-owned; they run a free shuttle — call ahead to arrange. More of a dinner occasion than a casual lunch, and a natural pairing with the Faro sunset walk nearby.</td>
+            <td>€€–€€€</td>
+            <td><span class="badge badge-neutral">Sunset views</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Budget eats -->
+    <div class="subsection" id="capri-budget">
+      <div class="subsection-label">Budget eats &amp; snacks</div>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th class="col-place">Place</th>
+            <th class="col-desc">What to know</th>
+            <th class="col-price">Price</th>
+            <th class="col-tag"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="place-name">Salumeria Da Aldo</div>
+              <div class="place-type">Deli, Capri town</div>
+            </td>
+            <td>Local favourite deli. One of the best-value spots on the island for a quick lunch. Great sandwiches stuffed with local cured meats and cheese.</td>
+            <td>€6–8</td>
+            <td><span class="badge badge-budget">Budget</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Capri Pasta</div>
+              <div class="place-type">Takeaway, Capri town</div>
+            </td>
+            <td>Takeaway pasta for a beach picnic. Perfect if you're heading to Marina Piccola or the rocks. Great value for the island — grab and go.</td>
+            <td>€6–8</td>
+            <td><span class="badge badge-budget">Budget</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Pizzeria Aumm Aumm</div>
+              <div class="place-type">Pizzeria, Anacapri</div>
+            </td>
+            <td>Local vibe in Anacapri, worth the trip up from Capri town. Solid pizza at prices that are genuinely reasonable for the island. The kind of place tourists walk past.</td>
+            <td>€10–15</td>
+            <td><span class="badge badge-local">Local vibe</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Buonocore</div>
+              <div class="place-type">Gelateria, Capri town</div>
+            </td>
+            <td>The oldest gelateria on the island. They press the waffle cone fresh in front of you as you order. Unmissable — one of those small moments that sticks.</td>
+            <td>€3–5</td>
+            <td><span class="badge badge-must">Must-try</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Da Alberto</div>
+              <div class="place-type">Snack bar</div>
+            </td>
+            <td>€5 panini. About as cheap as it gets on Capri. Filling, quick, no frills.</td>
+            <td>€5</td>
+            <td><span class="badge badge-budget">Cheapest</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="place-name">Chiosco Tizzano</div>
+              <div class="place-type">Kiosk, near Gardens of Augustus</div>
+            </td>
+            <td>Granita stall near the Gardens of Augustus. Perfect cold stop on a hot day — lemon or almond granita for €3–5. Great before walking Via Krupp.</td>
+            <td>€3–5</td>
+            <td><span class="badge badge-budget">Budget</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <strong>Capri pricing tip:</strong> Avoid anything in eyeline of the Piazzetta — coffee there runs €6–8+. Walk 2–3 streets in any direction and prices drop fast. Anacapri is consistently cheaper than Capri town across the board.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====== NEEDS BOOKING ====== -->
+<div class="booking-band" id="needs-booking">
+  <div class="booking-inner">
+    <p class="booking-eyebrow">Sort before you go</p>
+    <h2 class="booking-title">Things that need booking</h2>
+    <p class="booking-sub">Almost everything on this trip is walk-in. These are the handful of things worth sorting in advance — gold means do it before you travel, grey means only if your plans firm up.</p>
+
+    <div class="booking-card">
+      <div class="booking-when">Before the trip</div>
+      <div class="booking-body">
+        <span class="booking-pill pill-essential">Essential if you go</span>
+        <div class="booking-name">Gaiola beach slot</div>
+        <div class="booking-place">Naples · Day 2 beach day · Posillipo</div>
+        <div class="booking-how">Entry is free but <strong>capped daily</strong> and slots fill fast in summer — reserve on the Gaiola underwater-park website before you travel. Skip this only if you choose Bagno Elena instead (sand, sunbeds, no booking).</div>
+      </div>
+    </div>
+
+    <div class="booking-card">
+      <div class="booking-when">A few days ahead</div>
+      <div class="booking-body">
+        <span class="booking-pill pill-essential">Recommended</span>
+        <div class="booking-name">Da Emilia alla Curtiglia</div>
+        <div class="booking-place">Capri · Day 1 dinner · just outside Anacapri</div>
+        <div class="booking-how">Call ahead to <strong>book a table and arrange the free shuttle</strong> — it's outside town so you need the lift. The nicest occasion dinner of the Capri leg.</div>
+      </div>
+    </div>
+
+    <div class="booking-card">
+      <div class="booking-when">A few days ahead</div>
+      <div class="booking-body">
+        <span class="booking-pill pill-optional">If dining peak times</span>
+        <div class="booking-name">Verginiello</div>
+        <div class="booking-place">Capri · Day 2 lunch option · Capri town</div>
+        <div class="booking-how">Lunch walk-in is usually fine. <strong>Book ahead only for a weekend or summer dinner</strong>, when this good-value spot fills up.</div>
+      </div>
+    </div>
+
+    <div class="booking-card">
+      <div class="booking-when">A few days ahead</div>
+      <div class="booking-body">
+        <span class="booking-pill pill-optional">Only if you choose it</span>
+        <div class="booking-name">Lo Sfizio</div>
+        <div class="booking-place">Capri · Capri-town dinner alternative</div>
+        <div class="booking-how">If you swap a meal to this Capri-town value pick, it takes <strong>bookings by email</strong> — worth doing as the walk from the piazza keeps it quieter.</div>
+      </div>
+    </div>
+
+    <p class="booking-note">Everything else — Da Michele, di Matteo, Pellone, Scaturchio, the bakeries, Sciue' Sciue', Casa Orlandi, Aumm Aumm, Salumeria Da Aldo, the gelaterias and the Capri boat tour — is walk-in. Just turn up, and arrive early at the popular spots.</p>
+  </div>
+</div>
+
+<footer>
+  <strong>Naples &amp; Capri — June 2025</strong><br>
+  Sources: No Reservations S7, eatlikebourdain.com, TikTok travel creators, TripAdvisor, Wanderlog
+</footer>
+
+</body>
+</html>
